@@ -1,0 +1,32 @@
+# Новый репозиторий на GitHub и деплой на Vercel
+
+## 1. Репозиторий на GitHub
+
+В каталоге проекта:
+
+```bash
+git init
+git add .
+git commit -m "chore: initial SotsialAtlas site"
+```
+
+Создайте **пустой** репозиторий на GitHub (без README), затем:
+
+```bash
+git remote add origin https://github.com/ВАШ_ЛОГИН/ИМЯ_РЕПО.git
+git branch -M main
+git push -u origin main
+```
+
+Либо с [GitHub CLI](https://cli.github.com/): `gh repo create ИМЯ_РЕПО --public --source=. --remote=origin --push`
+
+## 2. Проект на Vercel
+
+1. [vercel.com](https://vercel.com) → **Add New** → **Project** → импорт репозитория.
+2. **Framework Preset:** Astro.
+3. **Environment Variables:** задайте `PUBLIC_SITE_URL` (ваш домен Vercel или кастомный), при необходимости `PUBLIC_ENABLE_METRIKA` и `PUBLIC_YANDEX_METRIKA_ID`.
+4. Деплой: после каждого push в `main` сборка запускается автоматически.
+
+## 3. Свой домен
+
+В Vercel: **Settings → Domains** — подключите домен и пропишите DNS по подсказкам. Затем обновите `PUBLIC_SITE_URL` и пересоберите проект.

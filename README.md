@@ -1,0 +1,36 @@
+# SotsialAtlas
+
+Статический сайт на **Astro** и **Tailwind**: материалы о **пенсиях, пособиях, социальных реформах и гайдах** для граждан РФ. Контент в `src/content/news/`, рубрики в `src/data/categories.ts`.
+
+Продакшен-домен по умолчанию в конфиге: `https://sotsialatlas.vercel.app` (замените на свой через `PUBLIC_SITE_URL`).
+
+## Запуск
+
+```bash
+npm install
+node scripts/generate-assets.mjs
+npm run covers
+npm run dev
+```
+
+## RSS для идей под заголовки
+
+Скрипт скачивает свежие пункты из публичных лент (общество и соцтематика) в `data/rss-latest.json` (файл в `.gitignore`):
+
+```bash
+npm run rss:ideas
+```
+
+Тексты на сайте — **редакционные пересказы**, а не копипаст; перед публикацией сверяйтесь с официальными источниками.
+
+## Обложки
+
+`npm run covers` — пул фото с Wikimedia Commons (см. `scripts/generate-covers.mjs`). Опционально DALL·E: `OPENAI_API_KEY` и `node scripts/generate-covers.mjs --openai`.
+
+## GitHub и Vercel
+
+Краткая инструкция: [GITHUB_SETUP.md](./GITHUB_SETUP.md).
+
+## Переменные окружения
+
+См. `.env.example` — `PUBLIC_SITE_URL`, опционально Метрика и OpenAI.
