@@ -2,12 +2,11 @@
 
 ## 1. Репозиторий на GitHub
 
-В каталоге проекта:
+В каталоге проекта уже есть ветка **`main`** и первый коммит. Если клонируете заново или делаете свой первый коммит с нуля, задайте автора (один раз):
 
 ```bash
-git init
-git add .
-git commit -m "chore: initial SotsialAtlas site"
+git config user.name "Ваше имя"
+git config user.email "ваш@email"
 ```
 
 Создайте **пустой** репозиторий на GitHub (без README), затем:
