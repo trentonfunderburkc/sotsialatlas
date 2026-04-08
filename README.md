@@ -9,7 +9,7 @@
 ```bash
 npm install
 node scripts/generate-assets.mjs
-npm run covers
+npm run images:source   # обложки с сайтов источников (поля source_image_url / og:image)
 npm run dev
 ```
 
@@ -25,7 +25,8 @@ npm run rss:ideas
 
 ## Обложки
 
-`npm run covers` — пул фото с Wikimedia Commons (см. `scripts/generate-covers.mjs`). Опционально DALL·E: `OPENAI_API_KEY` и `node scripts/generate-covers.mjs --openai`.
+1. **`npm run images:source`** — скачивает картинки из `source_image_url` или с страницы `source_url` (og:image), сохраняет WebP в `src/assets/news/` (см. `scripts/fetch-source-images.mjs`).
+2. **`npm run covers`** — запасной вариант: пул Wikimedia Commons (`scripts/generate-covers.mjs`). Опционально DALL·E: `OPENAI_API_KEY` и `node scripts/generate-covers.mjs --openai`.
 
 ## GitHub и Vercel
 

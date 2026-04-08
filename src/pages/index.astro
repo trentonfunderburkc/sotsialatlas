@@ -24,7 +24,7 @@ const featured = sorted.find((p) => p.data.featured) ?? sorted[0];
 const heroCover = featured ? coverFor(featured.data.image) : undefined;
 
 const popular = sorted.filter((p) => p.data.popular).slice(0, 6);
-const feed = sorted.filter((p) => !featured || p.slug !== featured.slug).slice(0, 9);
+const feed = sorted.filter((p) => !featured || p.slug !== featured.slug).slice(0, 12);
 
 function latestInCategory(slug: string, n: number) {
   return sorted.filter((p) => p.data.category === slug).slice(0, n);

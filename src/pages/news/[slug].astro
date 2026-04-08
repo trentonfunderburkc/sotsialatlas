@@ -172,7 +172,7 @@ const articleLd = {
 
     {
       cover && (
-        <div class="mt-8 overflow-hidden rounded-2xl border border-ink-200 bg-ink-100 shadow-sm">
+        <figure class="mt-8 overflow-hidden rounded-2xl border border-ink-200 bg-ink-100 shadow-sm">
           <Image
             src={cover}
             alt={post.data.image_alt ?? post.data.title}
@@ -182,7 +182,14 @@ const articleLd = {
             decoding="async"
             class="h-auto w-full object-cover"
           />
-        </div>
+          {
+            post.data.image_credit && (
+              <figcaption class="border-t border-ink-200 bg-white px-4 py-2 text-center text-xs text-ink-500">
+                {post.data.image_credit}
+              </figcaption>
+            )
+          }
+        </figure>
       )
     }
 

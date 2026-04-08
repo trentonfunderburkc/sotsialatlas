@@ -17,6 +17,10 @@ export const collections = {
       source_published_at: z.string().optional(),
       excerpt: z.string(),
       image: z.string(),
+      /** Прямая ссылка на изображение с сайта источника (приоритетнее, чем og:image страницы source_url). */
+      source_image_url: z.string().url().optional(),
+      /** Подпись под обложкой (источник фото / иллюстрации). */
+      image_credit: z.string().optional(),
       image_alt: z.string().optional(),
       featured: z.boolean().default(false),
       popular: z.boolean().default(false),
