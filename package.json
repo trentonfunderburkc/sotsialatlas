@@ -10,6 +10,7 @@
     "covers": "node scripts/generate-covers.mjs",
     "rss:ideas": "node scripts/fetch-rss-ideas.mjs",
     "images:source": "node scripts/fetch-source-images.mjs",
+    "redirect:help": "node scripts/vercel-redirect-help.mjs",
     "verify": "npm run build && node scripts/verify-build.mjs",
     "browse": "npm run build && node scripts/serve-open.mjs"
   },

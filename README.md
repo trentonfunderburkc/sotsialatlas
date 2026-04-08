@@ -32,6 +32,8 @@ npm run rss:ideas
 
 Краткая инструкция: [GITHUB_SETUP.md](./GITHUB_SETUP.md).
 
+**Модерация, затем редирект на ваш сайт:** пока переменная `REDIRECT_TARGET_URL` в Vercel не задана, посетители видят этот проект. После проверки задайте `REDIRECT_TARGET_URL` и сделайте **Redeploy** — включится редирект (см. корневой `middleware.js`). Команда-памятка: `npm run redirect:help`.
+
 ## Переменные окружения
 
-См. `.env.example` — `PUBLIC_SITE_URL`, опционально Метрика и OpenAI.
+См. `.env.example` — `PUBLIC_SITE_URL`, опционально Метрика, OpenAI и редирект после модерации.
