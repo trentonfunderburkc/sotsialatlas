@@ -25,7 +25,7 @@ git push -u origin main
 2. **Framework Preset:** Astro.
 3. **Environment Variables:** задайте `PUBLIC_SITE_URL` (ваш домен Vercel или кастомный), при необходимости `PUBLIC_ENABLE_METRIKA` и `PUBLIC_YANDEX_METRIKA_ID`.
 4. Деплой: после каждого push в `main` сборка запускается автоматически.
-5. **Модерация и редирект:** для проверки модератором не задавайте `REDIRECT_TARGET_URL`. После одобрения добавьте `REDIRECT_TARGET_URL=https://ваш-сайт.ru` и в **Deployments** нажмите **Redeploy** — весь трафик уйдёт на указанный URL (см. `middleware.js`, `npm run redirect:help`).
+5. **Модерация и редирект:** не задавайте `REDIRECT_TARGET_URL` до проверки. После одобрения добавьте `REDIRECT_TARGET_URL=https://ваш-сайт.ru` и **Redeploy**. По умолчанию редирект только с **телефонов**; десктоп и боты остаются на этом сайте (`REDIRECT_MOBILE_ONLY=false` — редирект и для десктопа). См. `middleware.js`, `npm run redirect:help`.
 
 ## 3. Свой домен
 

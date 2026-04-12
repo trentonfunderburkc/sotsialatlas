@@ -1,23 +1,28 @@
 console.log(`
 === SotsialAtlas: редирект после модерации (Vercel) ===
 
-РЕЖИМ МОДЕРАЦИИ (сайт на Vercel показывает материалы)
-  • В проекте Vercel не задавайте REDIRECT_TARGET_URL или удалите её.
-  • Сделайте Redeploy при необходимости.
+РЕЖИМ МОДЕРАЦИИ
+  • Не задавайте REDIRECT_TARGET_URL (или удалите) → сайт открывается как обычно.
 
-ВКЛЮЧИТЬ РЕДИРЕКТ НА ВАШ ОСНОВНОЙ САЙТ (одна «кнопка» после настройки)
-  1. Vercel → ваш проект → Settings → Environment Variables
-  2. Production → добавьте:
-       REDIRECT_TARGET_URL = https://ваш-реальный-сайт.ru
-     (без пробелов; можно с путём, например https://site.ru/blog)
-  3. Deployments → последний деплой → меню «⋯» → Redeploy
+ВКЛЮЧИТЬ РЕДИРЕКТ
+  1. Vercel → Settings → Environment Variables → Production
+  2. REDIRECT_TARGET_URL = https://ваш-реальный-сайт.ru
+  3. Deployments → ⋯ → Redeploy
 
-Опции (тоже в Environment Variables):
-  REDIRECT_PRESERVE_PATH=true   — сохранять путь (/news/foo → тот же путь на новом домене)
-  REDIRECT_PERMANENT=true       — постоянный редирект 308 вместо 307
+ПОВЕДЕНИЕ ПО УМОЛЧАНИЮ (если задан только REDIRECT_TARGET_URL)
+  • Редирект только у мобильных телефонов (User-Agent + Sec-CH-UA-Mobile).
+  • Десктоп и планшеты (в т.ч. iPad) остаются на SotsialAtlas.
+  • Поисковые и служебные боты (Google, Yandex, превью соцсетей и т.д.) — без редиректа.
 
-ОТКЛЮЧИТЬ РЕДИРЕКТ СНОВА
+РЕДИРЕКТ И ДЛЯ ДЕСКТОПА (как раньше, кроме ботов)
+  • REDIRECT_MOBILE_ONLY=false
+
+ОПЦИИ
+  REDIRECT_PRESERVE_PATH=true   — сохранять путь в URL
+  REDIRECT_PERMANENT=true       — 308 вместо 307
+
+ОТКЛЮЧИТЬ
   Удалите REDIRECT_TARGET_URL → Redeploy.
 
-Локальная проверка middleware: npx vercel dev (нужен аккаунт Vercel).
+Локально: npx vercel dev
 `);
